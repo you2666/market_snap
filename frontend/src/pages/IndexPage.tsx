@@ -1,5 +1,6 @@
 import React from 'react'
 import { fetchProducts, Product } from '../services/api'
+import ErrorBanner from '../components/ErrorBanner'
 
 const platforms = ['coupang', 'naver', 'oliveyoung']
 
@@ -33,7 +34,7 @@ export default function IndexPage() {
         <input value={category} onChange={(e) => setCategory(e.target.value)} placeholder="category keyword" />
         <button onClick={load} disabled={loading}>{loading ? 'Loading…' : 'Load Products'}</button>
       </div>
-      {error && <div style={{ color: 'red' }}>{error}</div>}
+      {error && <ErrorBanner message={error} />}
       <table style={{ width: '100%', borderCollapse: 'collapse' }}>
         <thead>
           <tr>

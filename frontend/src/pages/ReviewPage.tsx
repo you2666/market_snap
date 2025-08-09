@@ -1,5 +1,6 @@
 import React from 'react'
 import { analyzeReview } from '../services/api'
+import ErrorBanner from '../components/ErrorBanner'
 
 export default function ReviewPage() {
   const [text, setText] = React.useState('I love this product. Excellent quality and amazing value!')
@@ -29,7 +30,7 @@ export default function ReviewPage() {
           {loading ? 'Analyzing…' : 'Analyze'}
         </button>
       </div>
-      {error && <div style={{ color: 'red', marginTop: 8 }}>{error}</div>}
+      {error && <ErrorBanner message={error} />}
       {result && (
         <div style={{ marginTop: 12 }}>
           <div><strong>Sentiment:</strong> {result.sentiment.label} ({(result.sentiment.score * 100).toFixed(1)}%)</div>
